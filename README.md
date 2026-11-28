@@ -74,6 +74,7 @@ Press `q` to quit the webcam window.
 - Tip: If you have a CUDA-capable GPU, the Ultralytics YOLO model will automatically use it for faster inference when available.
 - Tip: On CPU-only systems, reduce input resolution in `main.py` (look for the commented CAP_PROP lines) to improve FPS.
 - Tip: Check the printed class names after startup to confirm the model expects the classes you care about (typically fire and smoke).
+- Tip: For consistent results across machines, pin the ultralytics and opencv-python versions in your environment.
 
 ## Troubleshooting
 
@@ -82,8 +83,9 @@ Press `q` to quit the webcam window.
 - **Model not found**: Confirm `best.pt` is in the same directory as `main.py`.
 - **Import errors**: Run `uv sync` again to ensure all dependencies are installed.
 - **Too many false positives**: Increase the confidence threshold with `--conf 0.5` (or higher).
+- **High false negatives**: Lower the confidence threshold slightly (e.g. `--conf 0.2`) and ensure the scene is well-lit.
 
 A Jupyter notebook (`app.ipynb`) is also included for interactive experimentation.
 
 ---
-*Last updated: 2026-11-26*
+*Last updated: 2026-11-28*
