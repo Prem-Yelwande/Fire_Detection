@@ -83,6 +83,7 @@ def main() -> None:
 
     # Load the trained fire & smoke detection model (classes typically include fire and smoke).
     # Note: the first inference call may be slower due to model warm-up.
+    # Verify class names after load to confirm the correct weights were used.
     try:
         model = YOLO(str(MODEL_PATH))
         # Print class names and path so users can verify the model loaded correctly.
@@ -91,6 +92,7 @@ def main() -> None:
     except Exception as e:
         print(f"Error: Failed to load YOLO model from {MODEL_PATH}: {e}")
         print("Check that the weights file is valid and ultralytics is installed correctly.")
+        print("Also verify the file is not corrupted and that the ultralytics version supports YOLO11.")
         sys.exit(1)
 
     # Open webcam
