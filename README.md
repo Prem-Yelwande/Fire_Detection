@@ -75,6 +75,7 @@ Press `q` to quit the webcam window.
 - Tip: On CPU-only systems, reduce input resolution in `main.py` (look for the commented CAP_PROP lines) to improve FPS.
 - Tip: Check the printed class names after startup to confirm the model expects the classes you care about (typically fire and smoke).
 - Tip: For consistent results across machines, pin the ultralytics and opencv-python versions in your environment.
+- Tip: The first few frames after startup may be slower while the model warms up; subsequent frames should be faster.
 
 ## Troubleshooting
 
@@ -88,4 +89,4 @@ Press `q` to quit the webcam window.
 A Jupyter notebook (`app.ipynb`) is also included for interactive experimentation.
 
 ---
-*Last updated: 2026-11-28*
+*Last updated: 2026-11-30*
