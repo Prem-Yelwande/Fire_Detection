@@ -117,7 +117,7 @@ def main() -> None:
     print(f"Window title: {WINDOW_TITLE}")
     print(f"Confidence threshold: {conf_threshold} (adjust with --conf to tune sensitivity)")
     if show_fps:
-        print("FPS overlay enabled (approximate).")
+        print("FPS overlay enabled (approximate, based on wall-clock time between frames).")
     print("Press 'q' to quit the detection window.")
     print("Note: the first frame may take longer while the model warms up.")
     print("Tip: For better performance on low-end hardware, consider lowering resolution (see comments above).")
@@ -144,8 +144,8 @@ def main() -> None:
             # Draw bounding boxes and labels
             annotated_frame = results[0].plot()
 
-            # Optional FPS overlay (approximate, based on wall-clock time between frames)
-            # Note: this is a simple instantaneous estimate and may fluctuate with system load.
+            # Optional FPS overlay (approximate, based on wall-clock time between frames).
+            # Note: this is a simple instantaneous estimate and may fluctuate with system load or GPU warm-up.
             if show_fps:
                 curr_time = time.perf_counter()
                 fps = 1.0 / (curr_time - prev_time) if (curr_time - prev_time) > 0 else 0.0
@@ -168,7 +168,8 @@ def main() -> None:
             if cv2.waitKey(1) & 0xFF == QUIT_KEY:
                 break
     finally:
-        # Always release the device, including when inference raises.
+        # Always release the device and destroy windows, including when inference raises or the user quits.
+        # This helps avoid camera locks on subsequent runs.
         cap.release()
         cv2.destroyAllWindows()
         print("Detection stopped. Webcam and windows released successfully.")
