@@ -76,6 +76,7 @@ Press `q` to quit the webcam window.
 - Tip: Check the printed class names after startup to confirm the model expects the classes you care about (typically fire and smoke).
 - Tip: For consistent results across machines, pin the ultralytics and opencv-python versions in your environment.
 - Tip: The first few frames after startup may be slower while the model warms up; subsequent frames should be faster.
+- Tip: For multi-camera setups, run separate processes or modify the script to cycle through available devices.
 
 ## Troubleshooting
 
@@ -89,4 +90,4 @@ Press `q` to quit the webcam window.
 A Jupyter notebook (`app.ipynb`) is also included for interactive experimentation.
 
 ---
-*Last updated: 2026-11-30*
+*Last updated: 2026-12-02*
