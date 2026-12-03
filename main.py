@@ -82,7 +82,7 @@ def main() -> None:
         sys.exit(1)
 
     # Load the trained fire & smoke detection model (classes typically include fire and smoke).
-    # Note: the first inference call may be slower due to model warm-up.
+    # Note: the first inference call may be slower due to model warm-up on CPU/GPU.
     # Verify class names after load to confirm the correct weights were used.
     try:
         model = YOLO(str(MODEL_PATH))
@@ -169,7 +169,7 @@ def main() -> None:
                 break
     finally:
         # Always release the device and destroy windows, including when inference raises or the user quits.
-        # This helps avoid camera locks on subsequent runs.
+        # This helps avoid camera locks on subsequent runs and ensures clean shutdown.
         cap.release()
         cv2.destroyAllWindows()
         print("Detection stopped. Webcam and windows released successfully.")
