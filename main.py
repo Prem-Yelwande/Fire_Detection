@@ -146,6 +146,7 @@ def main() -> None:
 
             # Optional FPS overlay (approximate, based on wall-clock time between frames).
             # Note: this is a simple instantaneous estimate and may fluctuate with system load or GPU warm-up.
+            # For more stable FPS, consider averaging over multiple frames.
             if show_fps:
                 curr_time = time.perf_counter()
                 fps = 1.0 / (curr_time - prev_time) if (curr_time - prev_time) > 0 else 0.0
