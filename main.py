@@ -118,6 +118,7 @@ def main() -> None:
     print(f"Confidence threshold: {conf_threshold} (adjust with --conf to tune sensitivity)")
     if show_fps:
         print("FPS overlay enabled (approximate, based on wall-clock time between frames).")
+        print("Note: FPS is an instantaneous estimate; for smoother values consider averaging.")
     print("Press 'q' to quit the detection window.")
     print("Note: the first frame may take longer while the model warms up.")
     print("Tip: For better performance on low-end hardware, consider lowering resolution (see comments above).")
@@ -146,7 +147,7 @@ def main() -> None:
 
             # Optional FPS overlay (approximate, based on wall-clock time between frames).
             # Note: this is a simple instantaneous estimate and may fluctuate with system load or GPU warm-up.
-            # For more stable FPS, consider averaging over multiple frames.
+            # For more stable FPS, consider averaging over multiple frames (e.g. exponential moving average).
             if show_fps:
                 curr_time = time.perf_counter()
                 fps = 1.0 / (curr_time - prev_time) if (curr_time - prev_time) > 0 else 0.0
