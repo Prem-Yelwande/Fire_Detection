@@ -78,6 +78,7 @@ Press `q` to quit the webcam window.
 - Tip: The first few frames after startup may be slower while the model warms up; subsequent frames should be faster.
 - Tip: For multi-camera setups, run separate processes or modify the script to cycle through available devices.
 - Tip: To process a video file instead of a live webcam, change `cv2.VideoCapture(camera_index)` in `main.py` to `cv2.VideoCapture('path/to/video.mp4')`.
+- Tip: Monitor GPU memory usage with `nvidia-smi` if running on CUDA; high resolution frames can increase VRAM consumption.
 
 ## Troubleshooting
 
@@ -91,4 +92,4 @@ Press `q` to quit the webcam window.
 A Jupyter notebook (`app.ipynb`) is also included for interactive experimentation.
 
 ---
-*Last updated: 2026-12-04*
+*Last updated: 2026-12-08*
