@@ -88,8 +88,9 @@ Press `q` to quit the webcam window.
 - **Import errors**: Run `uv sync` again to ensure all dependencies are installed.
 - **Too many false positives**: Increase the confidence threshold with `--conf 0.5` (or higher).
 - **High false negatives**: Lower the confidence threshold slightly (e.g. `--conf 0.2`) and ensure the scene is well-lit.
+- **GPU not being used**: Ensure you have a CUDA-compatible PyTorch install (`torch.cuda.is_available()` should return True). Reinstall torch with the appropriate CUDA index if needed.
 
 A Jupyter notebook (`app.ipynb`) is also included for interactive experimentation.
 
 ---
-*Last updated: 2026-12-08*
+*Last updated: 2026-12-09*
