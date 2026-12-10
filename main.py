@@ -104,7 +104,7 @@ def main() -> None:
             "Please check that a camera is connected, not in use by another app, and accessible."
         )
         print("Tip: try a different index with --camera N if you have multiple devices.")
-        print("Tip: on Linux, ensure your user is in the 'video' group or check /dev/video* permissions.")
+        print("Tip: on Linux, ensure your user is in the 'video' group (e.g. sudo usermod -aG video $USER) or check /dev/video* permissions.")
         print("Tip: close other apps (Zoom, Teams, browser) that may have locked the camera.")
         sys.exit(1)
 
