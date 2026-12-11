@@ -132,8 +132,8 @@ def main() -> None:
         while True:
             ret, frame = cap.read()
 
-            if not ret:
-                print("Failed to grab frame from webcam. Exiting.")
+            if not ret or frame is None or frame.size == 0:
+                print("Failed to grab a valid frame from webcam. Exiting.")
                 break
 
             # Run inference with configurable confidence. Catch inference errors
