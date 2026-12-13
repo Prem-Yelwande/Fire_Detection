@@ -120,7 +120,7 @@ def main() -> None:
     print(f"Confidence threshold: {conf_threshold} (adjust with --conf to tune sensitivity)")
     if show_fps:
         print("FPS overlay enabled (approximate, based on wall-clock time between frames).")
-        print("Note: FPS is an instantaneous estimate; for smoother values consider averaging.")
+        print("Note: FPS is smoothed with an exponential moving average for a more stable display.")
     print("Press 'q' to quit the detection window.")
     print("Note: the first frame may take longer while the model warms up.")
     print("Tip: For better performance on low-end hardware, consider lowering resolution (see comments above).")
@@ -128,6 +128,8 @@ def main() -> None:
     print("Tip: a CUDA GPU will be used automatically if available for faster inference.")
 
     prev_time = time.perf_counter()
+    smoothed_fps = 0.0  # exponential moving average for stable FPS display
+    alpha = 0.1  # smoothing factor (lower = smoother, slower to react)
     try:
         while True:
             ret, frame = cap.read()
@@ -147,16 +149,16 @@ def main() -> None:
             # Draw bounding boxes and labels
             annotated_frame = results[0].plot()
 
-            # Optional FPS overlay (approximate, based on wall-clock time between frames).
-            # Note: this is a simple instantaneous estimate and may fluctuate with system load or GPU warm-up.
-            # For more stable FPS, consider averaging over multiple frames (e.g. exponential moving average).
+            # Optional FPS overlay (smoothed with exponential moving average for stability).
+            # Instantaneous FPS fluctuates with system load; EMA provides a more readable value.
             if show_fps:
                 curr_time = time.perf_counter()
-                fps = 1.0 / (curr_time - prev_time) if (curr_time - prev_time) > 0 else 0.0
+                instant_fps = 1.0 / (curr_time - prev_time) if (curr_time - prev_time) > 0 else 0.0
                 prev_time = curr_time
+                smoothed_fps = alpha * instant_fps + (1 - alpha) * smoothed_fps
                 cv2.putText(
                     annotated_frame,
-                    f"FPS: {fps:.1f}",
+                    f"FPS: {smoothed_fps:.1f}",
                     (10, 30),
                     cv2.FONT_HERSHEY_SIMPLEX,
                     1,
