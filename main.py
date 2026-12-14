@@ -106,6 +106,7 @@ def main() -> None:
         print("Tip: try a different index with --camera N if you have multiple devices.")
         print("Tip: on Linux, ensure your user is in the 'video' group (e.g. sudo usermod -aG video $USER) or check /dev/video* permissions.")
         print("Tip: close other apps (Zoom, Teams, browser) that may have locked the camera.")
+        print("Tip: on macOS, grant camera permission to the terminal/Python in System Settings > Privacy & Security > Camera.")
         sys.exit(1)
 
     # Optional: reduce resolution for smoother real-time performance on lower-end hardware.
