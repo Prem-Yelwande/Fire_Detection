@@ -89,6 +89,9 @@ def main() -> None:
         # Print class names and path so users can verify the model loaded correctly.
         print(f"Loaded model from: {MODEL_PATH}")
         print(f"Loaded model classes: {model.names}")
+        # Report device being used for inference (helps users confirm GPU usage).
+        device = next(model.model.parameters()).device if hasattr(model, 'model') else 'cpu'
+        print(f"Inference device: {device}")
     except Exception as e:
         print(f"Error: Failed to load YOLO model from {MODEL_PATH}: {e}")
         print("Check that the weights file is valid and ultralytics is installed correctly.")
