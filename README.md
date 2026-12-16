@@ -79,10 +79,11 @@ Press `q` to quit the webcam window.
 - Tip: For multi-camera setups, run separate processes or modify the script to cycle through available devices.
 - Tip: To process a video file instead of a live webcam, change `cv2.VideoCapture(camera_index)` in `main.py` to `cv2.VideoCapture('path/to/video.mp4')`.
 - Tip: Monitor GPU memory usage with `nvidia-smi` if running on CUDA; high resolution frames can increase VRAM consumption.
+- Tip: On macOS, grant camera permission to Terminal/Python in System Settings > Privacy & Security > Camera if the webcam fails to open.
 
 ## Troubleshooting
 
-- **Webcam won't open**: Try `python main.py --camera 1` (or other indices). Make sure no other application is using the camera.
+- **Webcam won't open**: Try `python main.py --camera 1` (or other indices). Make sure no other application is using the camera. On macOS, check camera permissions.
 - **Low FPS / lag**: Uncomment the resolution and FPS lines in `main.py` to reduce load.
 - **Model not found**: Confirm `best.pt` is in the same directory as `main.py`.
 - **Import errors**: Run `uv sync` again to ensure all dependencies are installed.
@@ -93,4 +94,4 @@ Press `q` to quit the webcam window.
 A Jupyter notebook (`app.ipynb`) is also included for interactive experimentation.
 
 ---
-*Last updated: 2026-12-09*
+*Last updated: 2026-12-16*
