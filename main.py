@@ -134,6 +134,7 @@ def main() -> None:
     prev_time = time.perf_counter()
     smoothed_fps = 0.0  # exponential moving average for stable FPS display
     alpha = 0.1  # smoothing factor (lower = smoother, slower to react)
+    frame_count = 0  # track how many frames were successfully processed
     try:
         while True:
             ret, frame = cap.read()
@@ -141,6 +142,8 @@ def main() -> None:
             if not ret or frame is None or frame.size == 0:
                 print("Failed to grab a valid frame from webcam. Exiting.")
                 break
+
+            frame_count += 1
 
             # Run inference with configurable confidence. Catch inference errors
             # so a single bad frame does not crash the whole session.
@@ -182,7 +185,8 @@ def main() -> None:
         # This helps avoid camera locks on subsequent runs and ensures clean shutdown.
         cap.release()
         cv2.destroyAllWindows()
-        print("Detection stopped. Webcam and windows released successfully.")
+        print(f"Detection stopped. Processed {frame_count} frames.")
+        print("Webcam and windows released successfully.")
         print("Tip: if the camera stays locked, restart your terminal or check for other processes using it.")
 
 
