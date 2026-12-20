@@ -111,6 +111,7 @@ def main() -> None:
         print("Tip: close other apps (Zoom, Teams, browser) that may have locked the camera.")
         print("Tip: on macOS, grant camera permission to the terminal/Python in System Settings > Privacy & Security > Camera.")
         print("Tip: on Windows, check Privacy & security > Camera and ensure desktop apps are allowed.")
+        print("Tip: verify the camera works in another app first to rule out hardware issues.")
         sys.exit(1)
 
     # Optional: reduce resolution for smoother real-time performance on lower-end hardware.
@@ -134,7 +135,7 @@ def main() -> None:
 
     prev_time = time.perf_counter()
     smoothed_fps = 0.0  # exponential moving average for stable FPS display
-    alpha = 0.1  # smoothing factor (lower = smoother, slower to react)
+    alpha = 0.1  # smoothing factor (lower = smoother, slower to react to changes)
     frame_count = 0  # track how many frames were successfully processed
     try:
         while True:
@@ -159,6 +160,7 @@ def main() -> None:
 
             # Optional FPS overlay (smoothed with exponential moving average for stability).
             # Instantaneous FPS fluctuates with system load; EMA provides a more readable value.
+            # Lower alpha values produce smoother but less responsive FPS readings.
             if show_fps:
                 curr_time = time.perf_counter()
                 instant_fps = 1.0 / (curr_time - prev_time) if (curr_time - prev_time) > 0 else 0.0
