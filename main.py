@@ -19,7 +19,7 @@ import cv2
 from ultralytics import YOLO
 
 # Resolve weights next to this script so the process works from any cwd.
-MODEL_PATH = Path(__file__).resolve().parent / "best.pt"
+MODEL_PATH: Path = Path(__file__).resolve().parent / "best.pt"
 
 # Default confidence threshold for detections. Lower values increase sensitivity
 # but may raise false positives. Typical range: 0.2-0.5.
@@ -28,12 +28,12 @@ MODEL_PATH = Path(__file__).resolve().parent / "best.pt"
 DEFAULT_CONF_THRESHOLD: float = 0.25
 
 # Window title shown in the OpenCV display.
-WINDOW_TITLE = "Fire and Smoke Detection"
+WINDOW_TITLE: str = "Fire and Smoke Detection"
 
 # Key used to quit the detection loop.
 # Note: the OpenCV window must have keyboard focus for the quit key to be registered
 # on some platforms; click the window first if 'q' appears unresponsive.
-QUIT_KEY = ord("q")
+QUIT_KEY: int = ord("q")
 
 
 def parse_args() -> argparse.Namespace:
@@ -61,9 +61,9 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    camera_index = args.camera
-    conf_threshold = args.conf
-    show_fps = args.show_fps
+    camera_index: int = args.camera
+    conf_threshold: float = args.conf
+    show_fps: bool = args.show_fps
 
     if camera_index < 0:
         print(f"Error: Camera index must be non-negative (got {camera_index}).")
@@ -132,6 +132,7 @@ def main() -> None:
     print("Tip: For better performance on low-end hardware, consider lowering resolution (see comments above).")
     print("Tip: ensure good lighting and clear view of potential fire/smoke sources for best results.")
     print("Tip: a CUDA GPU will be used automatically if available for faster inference.")
+    print("Tip: Press Ctrl+C in the terminal as an alternative way to stop if the window loses focus.")
 
     prev_time = time.perf_counter()
     smoothed_fps = 0.0  # exponential moving average for stable FPS display
