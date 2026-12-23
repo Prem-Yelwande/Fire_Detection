@@ -133,6 +133,7 @@ def main() -> None:
     print("Tip: ensure good lighting and clear view of potential fire/smoke sources for best results.")
     print("Tip: a CUDA GPU will be used automatically if available for faster inference.")
     print("Tip: Press Ctrl+C in the terminal as an alternative way to stop if the window loses focus.")
+    print("Tip: If FPS is consistently low, reduce input resolution or run on a machine with a dedicated GPU.")
 
     prev_time = time.perf_counter()
     smoothed_fps = 0.0  # exponential moving average for stable FPS display
