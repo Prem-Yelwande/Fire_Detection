@@ -89,6 +89,7 @@ def main() -> None:
         # Print class names and path so users can verify the model loaded correctly.
         print(f"Loaded model from: {MODEL_PATH}")
         print(f"Loaded model classes: {model.names}")
+        print(f"Number of classes: {len(model.names)}")
         # Report device being used for inference (helps users confirm GPU usage).
         device = next(model.model.parameters()).device if hasattr(model, 'model') else 'cpu'
         print(f"Inference device: {device}")
