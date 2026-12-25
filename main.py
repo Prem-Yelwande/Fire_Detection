@@ -113,6 +113,7 @@ def main() -> None:
         print("Tip: on macOS, grant camera permission to the terminal/Python in System Settings > Privacy & Security > Camera.")
         print("Tip: on Windows, check Privacy & security > Camera and ensure desktop apps are allowed.")
         print("Tip: verify the camera works in another app first to rule out hardware issues.")
+        print("Tip: If using a virtual machine, enable USB webcam passthrough.")
         sys.exit(1)
 
     # Optional: reduce resolution for smoother real-time performance on lower-end hardware.
