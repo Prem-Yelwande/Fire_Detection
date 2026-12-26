@@ -82,6 +82,7 @@ Press `q` to quit the webcam window. Click the OpenCV window first if the key do
 - Tip: On macOS, grant camera permission to Terminal/Python in System Settings > Privacy & Security > Camera if the webcam fails to open.
 - Tip: Ensure the display window has keyboard focus so the quit key is captured reliably.
 - Tip: For video file input, the script will exit cleanly when the video ends (no more frames).
+- Tip: For production monitoring, consider adding a logging handler instead of print statements and integrate with a notification service on detection.
 
 ## Troubleshooting
 
@@ -96,4 +97,4 @@ Press `q` to quit the webcam window. Click the OpenCV window first if the key do
 A Jupyter notebook (`app.ipynb`) is also included for interactive experimentation.
 
 ---
-*Last updated: 2026-12-22*
+*Last updated: 2026-12-26*
