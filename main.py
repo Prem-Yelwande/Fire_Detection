@@ -165,6 +165,7 @@ def main() -> None:
             # Optional FPS overlay (smoothed with exponential moving average for stability).
             # Instantaneous FPS fluctuates with system load; EMA provides a more readable value.
             # Lower alpha values produce smoother but less responsive FPS readings.
+            # Green text is used for high visibility on typical video backgrounds.
             if show_fps:
                 curr_time = time.perf_counter()
                 instant_fps = 1.0 / (curr_time - prev_time) if (curr_time - prev_time) > 0 else 0.0
@@ -184,7 +185,7 @@ def main() -> None:
             # Display the result
             cv2.imshow(WINDOW_TITLE, annotated_frame)
 
-            # Exit on quit key
+            # Exit on quit key (ensure the OpenCV window has focus)
             if cv2.waitKey(1) & 0xFF == QUIT_KEY:
                 break
     finally:
