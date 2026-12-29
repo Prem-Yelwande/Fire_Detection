@@ -35,6 +35,10 @@ WINDOW_TITLE: str = "Fire and Smoke Detection"
 # on some platforms; click the window first if 'q' appears unresponsive.
 QUIT_KEY: int = ord("q")
 
+# Placeholder flag for future feature: save annotated frames to disk.
+# Currently unused; set to True and implement saving logic if needed for evidence collection.
+SAVE_FRAMES: bool = False
+
 
 def parse_args() -> argparse.Namespace:
     """Parse command-line arguments for camera, confidence, and display options."""
@@ -136,6 +140,8 @@ def main() -> None:
     print("Tip: a CUDA GPU will be used automatically if available for faster inference.")
     print("Tip: Press Ctrl+C in the terminal as an alternative way to stop if the window loses focus.")
     print("Tip: If FPS is consistently low, reduce input resolution or run on a machine with a dedicated GPU.")
+    if SAVE_FRAMES:
+        print("Note: SAVE_FRAMES is enabled but frame-saving logic is not yet implemented.")
 
     prev_time = time.perf_counter()
     smoothed_fps = 0.0  # exponential moving average for stable FPS display
