@@ -115,7 +115,7 @@ def main() -> None:
         print("Tip: on Linux, ensure your user is in the 'video' group (e.g. sudo usermod -aG video $USER) or check /dev/video* permissions.")
         print("Tip: close other apps (Zoom, Teams, browser) that may have locked the camera.")
         print("Tip: on macOS, grant camera permission to the terminal/Python in System Settings > Privacy & Security > Camera.")
-        print("Tip: on Windows, check Privacy & security > Camera and ensure desktop apps are allowed.")
+        print("Tip: on Windows, check Privacy & security > Camera and ensure desktop apps are allowed. Also try running the terminal as Administrator if access is denied.")
         print("Tip: verify the camera works in another app first to rule out hardware issues.")
         print("Tip: If using a virtual machine, enable USB webcam passthrough.")
         sys.exit(1)
@@ -172,6 +172,7 @@ def main() -> None:
             # Instantaneous FPS fluctuates with system load; EMA provides a more readable value.
             # Lower alpha values produce smoother but less responsive FPS readings.
             # Green text is used for high visibility on typical video backgrounds.
+            # Alpha=0.1 balances responsiveness and smoothness for real-time display.
             if show_fps:
                 curr_time = time.perf_counter()
                 instant_fps = 1.0 / (curr_time - prev_time) if (curr_time - prev_time) > 0 else 0.0
