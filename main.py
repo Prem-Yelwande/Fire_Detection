@@ -20,6 +20,8 @@ from ultralytics import YOLO
 
 # Resolve weights next to this script so the process works from any cwd.
 MODEL_PATH: Path = Path(__file__).resolve().parent / "best.pt"
+# Typical class names in a fine-tuned fire/smoke model include 'fire' and 'smoke'.
+# Verify via model.names after loading.
 
 # Default confidence threshold for detections. Lower values increase sensitivity
 # but may raise false positives. Typical range: 0.2-0.5.
@@ -118,6 +120,7 @@ def main() -> None:
         print("Tip: on Windows, check Privacy & security > Camera and ensure desktop apps are allowed. Also try running the terminal as Administrator if access is denied.")
         print("Tip: verify the camera works in another app first to rule out hardware issues.")
         print("Tip: If using a virtual machine, enable USB webcam passthrough.")
+        print("Tip: Restart the terminal session after changing group membership or permissions.")
         sys.exit(1)
 
     # Optional: reduce resolution for smoother real-time performance on lower-end hardware.
