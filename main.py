@@ -176,6 +176,7 @@ def main() -> None:
             # Lower alpha values produce smoother but less responsive FPS readings.
             # Green text is used for high visibility on typical video backgrounds.
             # Alpha=0.1 balances responsiveness and smoothness for real-time display.
+            # The EMA is initialized to 0 and converges after a few frames.
             if show_fps:
                 curr_time = time.perf_counter()
                 instant_fps = 1.0 / (curr_time - prev_time) if (curr_time - prev_time) > 0 else 0.0
@@ -206,6 +207,8 @@ def main() -> None:
         print(f"Detection stopped. Processed {frame_count} frames.")
         print("Webcam and windows released successfully.")
         print("Tip: if the camera stays locked, restart your terminal or check for other processes using it.")
+        if frame_count == 0:
+            print("Note: No frames were processed. Check camera connection and permissions.")
 
 
 if __name__ == "__main__":
